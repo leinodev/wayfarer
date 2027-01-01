@@ -3,6 +3,7 @@ import time
 
 import httpx
 import pytest
+
 from app.billing.stripe import (
     HttpStripeClient,
     SignatureError,

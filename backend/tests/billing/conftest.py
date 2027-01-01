@@ -3,8 +3,8 @@
 from collections.abc import Iterator
 
 import pytest
-from app.billing.stripe import FakeStripeClient, set_stripe
 
+from app.billing.stripe import FakeStripeClient, set_stripe
 from app.core.config import get_settings
 
 WEBHOOK_SECRET = "whsec_test"  # noqa: S105

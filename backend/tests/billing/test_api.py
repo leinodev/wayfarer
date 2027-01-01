@@ -3,11 +3,11 @@ import time
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from app.billing.stripe import FakeStripeClient, sign_payload
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.billing.stripe import FakeStripeClient, sign_payload
 from app.models import BillingCounter, GoalStatus, Subscription, User
 from tests.billing import events as ev
 from tests.billing.conftest import WEBHOOK_SECRET

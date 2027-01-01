@@ -56,7 +56,7 @@ e2e:
 	cd frontend && pnpm e2e
 
 lint:
-	cd backend && uv run ruff check . && uv run ruff format --check . && uv run mypy
+	cd backend && uv run ruff check --no-cache . && uv run ruff format --no-cache --check . && uv run mypy
 	cd frontend && pnpm lint && pnpm typecheck
 
 types:
@@ -73,7 +73,7 @@ ci: ci-backend ci-frontend ci-e2e ci-e2e-hosted ci-site ci-pwa ci-images ci-smok
 # Needs Postgres (make db-up). Migrations must leave no drift; module migrations apply too.
 ci-backend:
 	cd backend && uv sync --frozen
-	cd backend && uv run ruff check . && uv run ruff format --check . && uv run mypy
+	cd backend && uv run ruff check --no-cache . && uv run ruff format --no-cache --check . && uv run mypy
 	cd backend && uv run alembic upgrade head && uv run alembic check
 	cd backend && MODULES=finances,travelling uv run python -m app.core.modules migrate
 	cd backend && uv run pytest --cov=app --cov-report=term-missing:skip-covered
