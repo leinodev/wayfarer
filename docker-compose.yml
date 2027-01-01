@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: wayfarer
+      POSTGRES_PASSWORD: wayfarer
+      POSTGRES_DB: wayfarer
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wayfarer"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  # S3-compatible object storage for artefact files (RustFS; MinIO images are no longer
+  # published). Console: http://localhost:9001. The bucket and its CORS rule are created by
+  # `make db-up` (backend/scripts/init_storage.py).
+  storage:
+    image: rustfs/rustfs:1.0.1
+    environment:
+      RUSTFS_ACCESS_KEY: wayfarer
+      RUSTFS_SECRET_KEY: wayfarer-dev-secret
+      RUSTFS_CONSOLE_ENABLE: "true"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - storagedata:/data
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:9000/health"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:
+  storagedata:

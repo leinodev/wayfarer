@@ -1,0 +1,63 @@
+[project]
+name = "wayfarer-backend"
+version = "0.1.0"
+description = "Wayfarer goal & habit tracking API"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+dependencies = [
+    "alembic>=1.20.0",
+    "boto3>=1.43.126",
+    "email-validator>=2.3.0",
+    "fastapi>=0.143.0",
+    "httpx>=0.28.1",
+    "numpy>=2.5.4",
+    "pandas>=3.0.6",
+    "psycopg[binary]>=3.3.6",
+    "pwdlib[argon2]>=0.3.1",
+    "pydantic-settings>=2.15.0",
+    "pyjwt>=2.15.1",
+    "pywebpush>=2.5.0",
+    "scipy>=1.11",
+    "sentry-sdk[fastapi]>=2",
+    "sqlalchemy>=2.0",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[dependency-groups]
+dev = [
+    "boto3-stubs[s3]>=1.43.126",
+    "moto[s3]>=5.2.5",
+    "mypy>=2.4.0",
+    "pandas-stubs>=3.0.5.260914",
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.0",
+    "time-machine>=3.5.1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["alembic/versions", "modules/*/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "S", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+"scripts/**" = ["S311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["app", "modules"]
+exclude = ["alembic/", "modules/.*/migrations/"]
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "pywebpush.*", "py_vapid.*"]
+ignore_missing_imports = true

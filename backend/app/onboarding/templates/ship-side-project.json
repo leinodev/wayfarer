@@ -1,0 +1,53 @@
+{
+  "id": "ship-side-project",
+  "area": "career",
+  "title": "Ship a side project",
+  "summary": "From idea to something people can use, in small weekly steps.",
+  "topic": {
+    "name": "Side project",
+    "color": "teal",
+    "description": "Small steps, shipped."
+  },
+  "goals": [
+    {
+      "title": "Work on it 4 times a week",
+      "kind": "habit",
+      "cadence": "weekly",
+      "cadence_target": 4,
+      "unit": "sessions",
+      "priority": 2
+    },
+    {
+      "title": "Launch version 1",
+      "kind": "milestone",
+      "priority": 1,
+      "deadline_in_days": 60,
+      "steps": [
+        "Write down the one problem it solves",
+        "Sketch the smallest useful version",
+        "Share it with five people"
+      ],
+      "children": [
+        {
+          "title": "Build the first working version",
+          "kind": "milestone",
+          "priority": 2,
+          "deadline_in_days": 30,
+          "steps": [
+            "Set up the project",
+            "Build the core feature",
+            "Deploy it somewhere"
+          ]
+        },
+        {
+          "title": "Get first feedback",
+          "kind": "target",
+          "target_value": 5,
+          "unit": "people",
+          "priority": 3,
+          "deadline_in_days": 45
+        }
+      ]
+    }
+  ]
+}

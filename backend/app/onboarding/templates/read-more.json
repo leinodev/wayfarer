@@ -1,0 +1,40 @@
+{
+  "id": "read-more",
+  "area": "learning",
+  "title": "Read more books",
+  "summary": "Twenty pages a day and twelve books this year.",
+  "topic": {
+    "name": "Reading",
+    "color": "amber",
+    "description": "Books, not feeds."
+  },
+  "goals": [
+    {
+      "title": "Read 20 pages",
+      "kind": "habit",
+      "cadence": "daily",
+      "cadence_target": 1,
+      "min_daily_value": 20,
+      "unit": "pages",
+      "priority": 3
+    },
+    {
+      "title": "Finish 12 books",
+      "kind": "target",
+      "target_value": 12,
+      "unit": "books",
+      "priority": 3,
+      "deadline_in_days": 365
+    },
+    {
+      "title": "Build a reading list",
+      "kind": "milestone",
+      "priority": 4,
+      "deadline_in_days": 7,
+      "steps": [
+        "Pick five books you want to read",
+        "Get the first one"
+      ]
+    }
+  ]
+}

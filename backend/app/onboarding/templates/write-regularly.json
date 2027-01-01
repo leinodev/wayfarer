@@ -1,0 +1,42 @@
+{
+  "id": "write-regularly",
+  "area": "creative",
+  "title": "Write regularly",
+  "summary": "Daily words, a finished piece every month.",
+  "topic": {
+    "name": "Writing",
+    "color": "red",
+    "description": "Words every day."
+  },
+  "goals": [
+    {
+      "title": "Write 300 words",
+      "kind": "habit",
+      "cadence": "daily",
+      "cadence_target": 1,
+      "min_daily_value": 300,
+      "unit": "words",
+      "priority": 2
+    },
+    {
+      "title": "Write 20,000 words",
+      "kind": "target",
+      "target_value": 20000,
+      "unit": "words",
+      "priority": 3,
+      "deadline_in_days": 90
+    },
+    {
+      "title": "Publish a first piece",
+      "kind": "milestone",
+      "priority": 3,
+      "deadline_in_days": 30,
+      "steps": [
+        "Pick a topic",
+        "Write a first draft",
+        "Edit it once",
+        "Publish or share it"
+      ]
+    }
+  ]
+}

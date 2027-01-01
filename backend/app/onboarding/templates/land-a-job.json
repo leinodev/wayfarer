@@ -1,0 +1,40 @@
+{
+  "id": "land-a-job",
+  "area": "career",
+  "title": "Land a new job",
+  "summary": "A steady pipeline of applications, practice interviews and follow-ups.",
+  "topic": {
+    "name": "Job search",
+    "color": "slate",
+    "description": "A pipeline, not a lottery."
+  },
+  "goals": [
+    {
+      "title": "Send 30 applications",
+      "kind": "target",
+      "target_value": 30,
+      "unit": "applications",
+      "priority": 1,
+      "deadline_in_days": 45
+    },
+    {
+      "title": "Job search hour",
+      "kind": "habit",
+      "cadence": "weekly",
+      "cadence_target": 5,
+      "unit": "sessions",
+      "priority": 2
+    },
+    {
+      "title": "Interview ready",
+      "kind": "milestone",
+      "priority": 2,
+      "deadline_in_days": 21,
+      "steps": [
+        "Update the CV",
+        "Write three stories for behavioural questions",
+        "Do a mock interview"
+      ]
+    }
+  ]
+}

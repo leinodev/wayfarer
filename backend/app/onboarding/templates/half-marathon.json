@@ -1,0 +1,55 @@
+{
+  "id": "half-marathon",
+  "area": "health",
+  "title": "Run a half marathon",
+  "summary": "Twelve weeks from easy runs to 21.1 km, three runs a week.",
+  "topic": {
+    "name": "Half marathon",
+    "color": "rose",
+    "description": "Twelve weeks to race day."
+  },
+  "goals": [
+    {
+      "title": "Run three times a week",
+      "kind": "habit",
+      "cadence": "weekly",
+      "cadence_target": 3,
+      "unit": "runs",
+      "priority": 2,
+      "why": "Consistency beats long runs."
+    },
+    {
+      "title": "Long-run distance",
+      "kind": "target",
+      "target_value": 21,
+      "unit": "km",
+      "priority": 2,
+      "deadline_in_days": 84,
+      "description": "Log your longest run each week; build up to 21 km."
+    },
+    {
+      "title": "Race day ready",
+      "kind": "milestone",
+      "priority": 3,
+      "deadline_in_days": 84,
+      "steps": [
+        "Pick a race and sign up",
+        "Buy proper running shoes",
+        "Plan the taper week",
+        "Lay out race kit the night before"
+      ],
+      "children": [
+        {
+          "title": "Run a 10 km test",
+          "kind": "milestone",
+          "priority": 3,
+          "deadline_in_days": 42,
+          "steps": [
+            "Choose a flat route",
+            "Run it at an easy pace"
+          ]
+        }
+      ]
+    }
+  ]
+}

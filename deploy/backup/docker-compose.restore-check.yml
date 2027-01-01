@@ -1,0 +1,71 @@
+# CI restore check (make ci-restore): seed a database, back it up to local S3 storage with a
+# throwaway age key, restore into an empty database, compare every table's row count.
+name: wayfarer-restore-check
+
+x-pg: &pg
+  image: postgres:16-alpine
+  environment:
+    POSTGRES_USER: wayfarer
+    POSTGRES_PASSWORD: restore-check-only
+    POSTGRES_DB: wayfarer
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U wayfarer -d wayfarer"]
+    interval: 2s
+    timeout: 3s
+    retries: 30
+
+x-backup-env: &backup-env
+  PGUSER: wayfarer
+  PGPASSWORD: restore-check-only
+  PGDATABASE: wayfarer
+  BACKUP_BUCKET: wayfarer-backups
+  BACKUP_S3_ENDPOINT: http://storage:9000
+  AWS_ACCESS_KEY_ID: restore-check
+  AWS_SECRET_ACCESS_KEY: restore-check-only-secret
+  AWS_DEFAULT_REGION: us-east-1
+  AGE_KEY_FILE: /keys/age.key
+
+services:
+  source:
+    <<: *pg
+  target:
+    <<: *pg
+  storage:
+    image: rustfs/rustfs:1.0.1
+    environment:
+      RUSTFS_ACCESS_KEY: restore-check
+      RUSTFS_SECRET_KEY: restore-check-only-secret
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:9000/health"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  app:
+    image: wayfarer-api:restore-check
+    build: ../../backend
+    environment:
+      APP_ENV: dev
+      DATABASE_URL: postgresql+psycopg://wayfarer:restore-check-only@source:5432/wayfarer
+      MODULES: finances,travelling
+      FINANCES_FX_PROVIDER: "off"
+    profiles: [tools]
+  backup:
+    image: wayfarer-backup:restore-check
+    build: .
+    environment:
+      <<: *backup-env
+      PGHOST: source
+    volumes:
+      - keys:/keys
+    profiles: [tools]
+  restore:
+    image: wayfarer-backup:restore-check
+    environment:
+      <<: *backup-env
+      PGHOST: target
+    volumes:
+      - keys:/keys
+    profiles: [tools]
+
+volumes:
+  keys:

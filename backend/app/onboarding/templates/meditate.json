@@ -1,0 +1,38 @@
+{
+  "id": "meditate",
+  "area": "mind",
+  "title": "Meditate daily",
+  "summary": "Ten quiet minutes a day, and notice how stress changes.",
+  "topic": {
+    "name": "Mindfulness",
+    "color": "green",
+    "description": "Ten quiet minutes."
+  },
+  "goals": [
+    {
+      "title": "Meditate 10 minutes",
+      "kind": "habit",
+      "cadence": "daily",
+      "cadence_target": 1,
+      "min_daily_value": 10,
+      "unit": "minutes",
+      "priority": 2,
+      "why": "Watch your stress score in the check-in."
+    },
+    {
+      "title": "A screen-free evening",
+      "kind": "habit",
+      "cadence": "weekly",
+      "cadence_target": 2,
+      "priority": 4
+    },
+    {
+      "title": "30 days of meditation",
+      "kind": "target",
+      "target_value": 30,
+      "unit": "days",
+      "priority": 3,
+      "deadline_in_days": 45
+    }
+  ]
+}

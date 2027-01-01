@@ -1,0 +1,41 @@
+{
+  "id": "learn-a-language",
+  "area": "learning",
+  "title": "Learn a language",
+  "summary": "Fifteen minutes a day, words that stick, and a first real conversation.",
+  "topic": {
+    "name": "Language",
+    "color": "sky",
+    "description": "A little every day."
+  },
+  "goals": [
+    {
+      "title": "Practise 15 minutes",
+      "kind": "habit",
+      "cadence": "daily",
+      "cadence_target": 1,
+      "min_daily_value": 15,
+      "unit": "minutes",
+      "priority": 2
+    },
+    {
+      "title": "Learn 500 words",
+      "kind": "target",
+      "target_value": 500,
+      "unit": "words",
+      "priority": 3,
+      "deadline_in_days": 90
+    },
+    {
+      "title": "Hold a 10-minute conversation",
+      "kind": "milestone",
+      "priority": 3,
+      "deadline_in_days": 90,
+      "steps": [
+        "Find a tandem partner or tutor",
+        "Prepare small talk topics",
+        "Have the conversation"
+      ]
+    }
+  ]
+}

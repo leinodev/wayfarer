@@ -1,0 +1,41 @@
+{
+  "id": "sleep-better",
+  "area": "health",
+  "title": "Sleep better",
+  "summary": "A steady bedtime, fewer screens late, and 7+ hours most nights.",
+  "topic": {
+    "name": "Sleep",
+    "color": "violet",
+    "description": "Rested days start the night before."
+  },
+  "goals": [
+    {
+      "title": "Sleep 7+ hours",
+      "kind": "habit",
+      "cadence": "daily",
+      "cadence_target": 1,
+      "min_daily_value": 7,
+      "unit": "hours",
+      "priority": 2,
+      "why": "Mood and focus follow sleep."
+    },
+    {
+      "title": "In bed by 23:00",
+      "kind": "habit",
+      "cadence": "weekly",
+      "cadence_target": 5,
+      "priority": 3
+    },
+    {
+      "title": "Set up the bedroom for sleep",
+      "kind": "milestone",
+      "priority": 4,
+      "deadline_in_days": 14,
+      "steps": [
+        "Charge the phone outside the bedroom",
+        "Blackout curtains or an eye mask",
+        "Keep the room cool"
+      ]
+    }
+  ]
+}

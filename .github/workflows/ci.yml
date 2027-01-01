@@ -1,0 +1,136 @@
+# Runs the `make ci-*` targets (the host-neutral contract; see Makefile). Inert until the
+# repository is pushed to GitHub.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DATABASE_URL: postgresql+psycopg://wayfarer:wayfarer@localhost:5432/wayfarer
+  TEST_DATABASE_URL: postgresql+psycopg://wayfarer:wayfarer@localhost:5432/wayfarer_test
+  FINANCES_FX_PROVIDER: "off"
+
+jobs:
+  dco:
+    # Every commit in a pull request carries a Developer Certificate of Origin sign-off.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: scripts/check-dco.sh "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+
+  backend:
+    runs-on: ubuntu-24.04
+    services:
+      postgres: &postgres
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: wayfarer
+          POSTGRES_PASSWORD: wayfarer
+          POSTGRES_DB: wayfarer
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U wayfarer" --health-interval 2s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Create the test database
+        run: PGPASSWORD=wayfarer psql -h localhost -U wayfarer -f docker/initdb/01-test-db.sql
+      - run: make ci-backend
+
+  frontend:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.14.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: cd backend && uv sync --frozen
+      - run: make ci-frontend
+
+  e2e:
+    runs-on: ubuntu-24.04
+    services:
+      postgres: *postgres
+      # Object storage like docker-compose.yml: artefact files, exports and imports, and the
+      # account purge (which deletes a user's objects) all need it.
+      storage:
+        image: rustfs/rustfs:1.0.1
+        env:
+          RUSTFS_ACCESS_KEY: wayfarer
+          RUSTFS_SECRET_KEY: wayfarer-dev-secret
+        ports:
+          - 9000:9000
+        options: >-
+          --health-cmd "curl -sf http://localhost:9000/health"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.14.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Install and migrate
+        run: |
+          cd backend && uv sync --frozen
+          uv run alembic upgrade head
+          MODULES=finances,travelling uv run python -m app.core.modules migrate
+          CORS_ORIGINS=http://localhost:5199 uv run python -m scripts.init_storage
+          cd ../frontend && pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium webkit
+      - run: make ci-e2e
+        env:
+          E2E_S3: "1"
+      - run: make ci-pwa
+      - run: make ci-e2e-hosted
+      - run: make ci-site
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: frontend/test-results
+          retention-days: 7
+
+  images-and-smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: make ci-images
+      - run: make ci-smoke
+
+  restore:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: make ci-restore

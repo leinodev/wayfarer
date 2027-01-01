@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+playwright-report/
+test-results/
+coverage/
+
+# Env / IDE
+.env
+.idea/
+.DS_Store
+
+# Emails written by EMAIL_BACKEND=file (development, E2E)
+.outbox/
+.dev-hosted/
+
+# Private working notes: product spec, plans, test reports, market analysis, operator to-dos.
+# Kept on disk, never published.
+.claude/PRPs/
+.claude/tdd/
+market-analysis.md
+operator_todos.md

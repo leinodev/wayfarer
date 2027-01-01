@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wayfarer: find out what actually moves your goals</title>
+    <meta name="description" content="Log a few numbers a day. Wayfarer connects your goals, habits, mood and sleep, and tells you, with evidence, what is working. Hosted in France, open source, no trackers." />
+    <meta name="theme-color" content="#0a0f0d" />
+    <meta property="og:title" content="Wayfarer: find out what actually moves your goals" />
+    <meta property="og:description" content="A goal tracker that shows its working. Hosted in France, open source (AGPL), no trackers." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="brand" href="/" aria-label="Wayfarer home">
+        <img src="/favicon.svg" alt="" width="28" height="28" />
+        <span>Wayfarer</span>
+      </a>
+      <nav aria-label="Site">
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a class="quiet" href="%VITE_APP_URL%/login">Sign in</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Goals, habits and check-ins, connected</p>
+          <h1 id="hero-title">Find out what actually moves your goals</h1>
+          <p class="lede">
+            Log a few numbers a day. Wayfarer links your goals to each other and to your mood, sleep and
+            energy, then tells you what is working, with the evidence to back it up.
+          </p>
+          <div class="actions">
+            <a class="button" href="%VITE_APP_URL%/register">Start free</a>
+            <a class="button ghost" href="#how">See how it works</a>
+          </div>
+          <p class="fine">30-day Plus trial, no card needed. Then free forever, or €5 a month.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <canvas class="globe" data-globe></canvas>
+          <img class="globe-fallback" src="/favicon.svg" alt="" width="220" height="220" />
+        </div>
+      </section>
+
+      <section id="how" class="band" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Log in seconds</h3>
+            <p>Tick off a habit, add pages read or minutes run, and rate your day. One screen, every morning.</p>
+          </li>
+          <li>
+            <h3>Connect your goals</h3>
+            <p>Say which goals feed which. "Sleep 7 hours" supports "Run 3 times a week", which supports "Finish a half marathon".</p>
+          </li>
+          <li>
+            <h3>Get answers, not charts</h3>
+            <p>After a few weeks Wayfarer tests what goes with your best days and tells you only what holds up.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="split" aria-labelledby="insight-title">
+        <div>
+          <h2 id="insight-title">Every insight shows its working</h2>
+          <p>
+            Wayfarer runs real statistics on your own history and corrects for testing many things at once,
+            so a lucky week doesn't become advice. Each finding says how many days it rests on and how
+            sure it is. If the data is too thin, it says so and waits.
+          </p>
+        </div>
+        <figure class="insight" aria-label="An example insight">
+          <p class="insight-kind">Pattern</p>
+          <p class="insight-title">On days after 7+ hours of sleep, you write 38% more words</p>
+          <p class="insight-detail">Writing: 612 words on average after a long night, 443 otherwise.</p>
+          <dl class="evidence">
+            <div><dt>Days compared</dt><dd>84</dd></div>
+            <div><dt>Lag</dt><dd>next day</dd></div>
+            <div><dt>Confidence</dt><dd>q = 0.004</dd></div>
+          </dl>
+          <figcaption>An example. Yours come from your own data, and stay there.</figcaption>
+        </figure>
+      </section>
+
+      <section class="split reverse" aria-labelledby="graph-title">
+        <div>
+          <h2 id="graph-title">See how your goals hold each other up</h2>
+          <p>
+            Goals live in a graph, not a list. When a supporting habit slips, the goals that depend on it
+            show the risk before the deadline does. Block, cancel or finish a goal and its subtasks follow.
+          </p>
+        </div>
+        <svg class="graph" viewBox="0 0 360 220" role="img" aria-labelledby="graph-svg-title">
+          <title id="graph-svg-title">A goal graph: sleep and running support a half marathon; reading supports writing a thesis</title>
+          <g class="edges">
+            <path d="M70 60 C130 60 130 110 180 110" />
+            <path d="M70 160 C130 160 130 110 180 110" />
+            <path d="M180 110 C240 110 240 60 290 60" />
+            <path d="M180 110 C240 110 240 160 290 160" />
+          </g>
+          <g class="nodes">
+            <g transform="translate(70 60)"><circle r="22" class="ok" /><text y="40">Sleep 7h</text></g>
+            <g transform="translate(70 160)"><circle r="22" class="warn" /><text y="40">Run 3×/week</text></g>
+            <g transform="translate(180 110)"><circle r="26" class="ok" /><text y="44">Get fit</text></g>
+            <g transform="translate(290 60)"><circle r="22" class="ok" /><text y="40">Half marathon</text></g>
+            <g transform="translate(290 160)"><circle r="22" class="risk" /><text y="40">Hike Mont Blanc</text></g>
+          </g>
+        </svg>
+      </section>
+
+      <section class="band" aria-labelledby="more-title">
+        <h2 id="more-title">Switch on what you need</h2>
+        <ul class="cards">
+          <li>
+            <h3>Today, calendar and check-ins</h3>
+            <p>Deadlines, streaks and reminders by email or push. Works offline as an installable app.</p>
+          </li>
+          <li>
+            <h3>Finances</h3>
+            <p>Track spending and savings goals next to everything else, in any currency.</p>
+          </li>
+          <li>
+            <h3>Travelling</h3>
+            <p>Plan trips, keep a map of where you've been, and budget each journey.</p>
+          </li>
+          <li>
+            <h3>Artefacts</h3>
+            <p>Attach notes, photos and files to the goals they prove.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="privacy" class="band" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Your data stays yours</h2>
+        <ul class="cards">
+          <li>
+            <h3>Hosted in France</h3>
+            <p>Servers, backups and email stay in the EU. No US cloud in the path of your data.</p>
+          </li>
+          <li>
+            <h3>No trackers, no ads</h3>
+            <p>No third-party scripts in the app. We count sign-ups with our own cookieless analytics, never what you log.</p>
+          </li>
+          <li>
+            <h3>Open source</h3>
+            <p>All of Wayfarer is AGPL-3.0. Read the code, check our claims, or run it yourself.</p>
+          </li>
+          <li>
+            <h3>Leave any time</h3>
+            <p>Export everything in one click and take it with you. Delete your account and it is erased after a 7-day grace period.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="pricing" class="band" aria-labelledby="pricing-title">
+        <h2 id="pricing-title">Simple pricing</h2>
+        <p class="center">Every new account starts with a 30-day Plus trial. No card until you choose a plan.</p>
+        <ul class="plans">
+          <li class="plan">
+            <h3>Free</h3>
+            <p class="price">€0</p>
+            <ul>
+              <li>10 open goals</li>
+              <li>30 days of insight history</li>
+              <li>100 MB of files</li>
+              <li>Reminders, export and every module</li>
+            </ul>
+            <a class="button ghost" href="%VITE_APP_URL%/register">Start free</a>
+          </li>
+          <li class="plan featured">
+            <h3>Plus</h3>
+            <p class="price">€5 <span>/ month</span></p>
+            <p class="alt">or €39 / year</p>
+            <ul>
+              <li>Unlimited goals</li>
+              <li>Insights over your whole history</li>
+              <li>10 GB of files</li>
+              <li>Supports an independent, open-source project</li>
+            </ul>
+            <a class="button" href="%VITE_APP_URL%/register">Try Plus free</a>
+          </li>
+          <li class="plan">
+            <h3>Founder</h3>
+            <p class="price">€99 <span>once</span></p>
+            <p class="alt">Limited to the first 300 supporters</p>
+            <ul>
+              <li>Plus for life</li>
+              <li>Every Plus feature we add later</li>
+            </ul>
+            <a class="button ghost" href="%VITE_APP_URL%/register">Become a founder</a>
+          </li>
+        </ul>
+        <p class="center fine">Prices include VAT where it applies. Free stays free: we will not take features away from it.</p>
+      </section>
+
+      <section id="faq" class="band narrow" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions</h2>
+        <details>
+          <summary>How long until I see insights?</summary>
+          <p>Simple ones (streaks, trends, forgotten goals) appear in the first week. Patterns between goals and your mood or sleep need about three weeks of check-ins; until then Wayfarer shows what it is waiting for.</p>
+        </details>
+        <details>
+          <summary>What happens when the trial ends?</summary>
+          <p>You move to Free, keep all your data and can still read and export everything. If you have more than 10 open goals, they stay; you just can't open new ones until you close some or upgrade.</p>
+        </details>
+        <details>
+          <summary>Can I host it myself?</summary>
+          <p>Yes. Wayfarer runs from one Docker Compose file on a small server, with every Plus feature included. The self-hosting guide is in the repository.</p>
+        </details>
+        <details>
+          <summary>Who can read my entries?</summary>
+          <p>Only you. Logs never contain what you write, staff don't browse accounts, and support only looks at your data if you ask us to.</p>
+        </details>
+        <details>
+          <summary>Is there a mobile app?</summary>
+          <p>Wayfarer is an installable web app: add it to your home screen on iPhone or Android and it works offline, with push reminders.</p>
+        </details>
+      </section>
+
+      <section class="cta" aria-labelledby="cta-title">
+        <h2 id="cta-title">Start with one goal today</h2>
+        <a class="button" href="%VITE_APP_URL%/register">Create your account</a>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>© <span data-year>2026</span> Leino Systems Software Design FZCO · Wayfarer is free software under the AGPL-3.0</p>
+      <nav aria-label="Legal">
+        <a href="%VITE_APP_URL%/terms">Terms</a>
+        <a href="%VITE_APP_URL%/privacy">Privacy</a>
+        <a href="%VITE_APP_URL%/login">Sign in</a>
+      </nav>
+    </footer>
+  </body>
+</html>

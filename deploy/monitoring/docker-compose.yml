@@ -1,0 +1,109 @@
+# Self-hosted error monitoring and uptime checks: GlitchTip (Sentry-compatible) on its own
+# small VPS, so it keeps alerting when the app server is down. Also Umami: cookieless,
+# aggregate analytics for the landing page and the sign-up funnel (no third party).
+# Settings in ./.env (copy .env.example). See deploy/RUNBOOK.md, "Monitoring" and "Launch".
+name: glitchtip
+
+x-glitchtip: &glitchtip
+  image: glitchtip/glitchtip:v5.1
+  env_file: ${ENV_FILE:-.env}
+  environment:
+    DATABASE_URL: postgres://glitchtip:${POSTGRES_PASSWORD}@postgres:5432/glitchtip
+    REDIS_URL: redis://valkey:6379/0
+    PORT: "8000"
+  restart: unless-stopped
+  depends_on:
+    postgres:
+      condition: service_healthy
+    valkey:
+      condition: service_started
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: glitchtip
+      POSTGRES_DB: glitchtip
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/monitoring/.env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U glitchtip -d glitchtip"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+
+  migrate:
+    <<: *glitchtip
+    command: ./bin/run-migrate.sh
+    restart: "no"
+
+  web:
+    <<: *glitchtip
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - uploads:/code/uploads
+
+  worker:
+    <<: *glitchtip
+    command: ./bin/run-celery-with-beat.sh
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  umami-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: umami
+      POSTGRES_DB: umami
+      POSTGRES_PASSWORD: ${UMAMI_DB_PASSWORD:?set UMAMI_DB_PASSWORD in deploy/monitoring/.env}
+    volumes:
+      - umami_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U umami -d umami"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  umami:
+    # Pin a released tag on the server (UMAMI_IMAGE); see RUNBOOK section 14.
+    image: ${UMAMI_IMAGE:-ghcr.io/umami-software/umami:postgresql-latest}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD}@umami-db:5432/umami
+      APP_SECRET: ${UMAMI_APP_SECRET:?set UMAMI_APP_SECRET in deploy/monitoring/.env}
+      DISABLE_TELEMETRY: "1"
+      DISABLE_UPDATES: "1"
+    depends_on:
+      umami-db:
+        condition: service_healthy
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      GLITCHTIP_HOST: ${GLITCHTIP_HOST:?set GLITCHTIP_HOST}
+      UMAMI_HOST: ${UMAMI_HOST:-umami.localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    depends_on:
+      - web
+      - umami
+
+volumes:
+  pgdata:
+  umami_pgdata:
+  uploads:
+  caddy_data:

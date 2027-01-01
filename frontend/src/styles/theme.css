@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+
+/*
+ * Wayfarer design tokens: green-tinted near-blacks, green for progress, red for urgency.
+ * Components use these tokens only (bg-surface, text-fg-muted, border-border, bg-green-500 …).
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* surfaces */
+  --color-bg: #0a0f0d;
+  --color-surface: #111815;
+  --color-surface-2: #17201c;
+  --color-surface-3: #1f2a25;
+  --color-border: #27342e;
+  --color-border-strong: #35453d;
+
+  /* text */
+  --color-fg: #e3ece7;
+  --color-fg-muted: #93a69c;
+  --color-fg-faint: #83958c; /* ≥4.5:1 on every surface, incl. surface-3 */
+
+  /* green: progress, success, primary action */
+  --color-green-300: #8be8bc;
+  --color-green-400: #5adba0;
+  --color-green-500: #34c384;
+  --color-green-600: #23a06a;
+  --color-green-800: #12432f;
+  --color-green-900: #0c2a1e;
+
+  /* red: urgency, overdue, destructive, negative trend */
+  --color-red-300: #f7a3a5;
+  --color-red-400: #f27577;
+  --color-red-500: #e5484d;
+  --color-red-600: #c2363b;
+  --color-red-800: #4a1a1c;
+  --color-red-900: #2c1213;
+
+  /* warm neutral for "due soon", used sparingly */
+  --color-amber-400: #e2b55a;
+  --color-amber-900: #2e2412;
+
+  /* group palette */
+  --color-teal: #3bb3a6;
+  --color-sky: #5aa9e6;
+  --color-violet: #9b87f5;
+  --color-rose: #e57a9a;
+  --color-slate: #8da0b3;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-green-500/70;
+  }
+
+  ::selection {
+    @apply bg-green-800 text-fg;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rendered artefact markdown. Hand-rolled (no typography plugin) to match the app's surfaces. */
+@layer components {
+  .prose-wayfarer {
+    @apply text-sm leading-relaxed text-fg;
+    overflow-wrap: anywhere;
+  }
+  .prose-wayfarer > * + * {
+    @apply mt-3;
+  }
+  .prose-wayfarer h1 {
+    @apply mt-6 text-xl font-semibold;
+  }
+  .prose-wayfarer h2 {
+    @apply mt-6 text-lg font-semibold;
+  }
+  .prose-wayfarer h3,
+  .prose-wayfarer h4,
+  .prose-wayfarer h5,
+  .prose-wayfarer h6 {
+    @apply mt-5 text-base font-semibold;
+  }
+  .prose-wayfarer > :first-child {
+    @apply mt-0;
+  }
+  .prose-wayfarer ul {
+    @apply list-disc pl-5;
+  }
+  .prose-wayfarer ol {
+    @apply list-decimal pl-5;
+  }
+  .prose-wayfarer li + li {
+    @apply mt-1;
+  }
+  .prose-wayfarer li.task-list-item {
+    @apply list-none -ml-5;
+  }
+  .prose-wayfarer li.task-list-item input {
+    @apply mr-2 accent-green-500;
+  }
+  .prose-wayfarer a,
+  .prose-wayfarer .wikilink {
+    @apply text-green-400 underline decoration-green-400/40 underline-offset-2 hover:decoration-green-400;
+  }
+  .prose-wayfarer .wikilink-unresolved {
+    @apply cursor-pointer text-fg-muted decoration-dashed decoration-fg-faint hover:text-green-300;
+  }
+  .prose-wayfarer code {
+    @apply rounded bg-surface-2 px-1 py-0.5 font-mono text-[0.85em];
+  }
+  .prose-wayfarer pre {
+    @apply overflow-x-auto rounded-lg border border-border bg-surface-2 p-3;
+  }
+  .prose-wayfarer pre code {
+    @apply bg-transparent p-0;
+  }
+  .prose-wayfarer blockquote {
+    @apply border-l-2 border-border-strong pl-3 text-fg-muted;
+  }
+  .prose-wayfarer hr {
+    @apply border-border;
+  }
+  .prose-wayfarer table {
+    @apply block w-full overflow-x-auto border-collapse text-left;
+  }
+  .prose-wayfarer th,
+  .prose-wayfarer td {
+    @apply border border-border px-2 py-1;
+  }
+  .prose-wayfarer th {
+    @apply bg-surface-2 font-medium;
+  }
+}

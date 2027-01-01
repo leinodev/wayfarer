@@ -1,0 +1,11 @@
+# Monitoring server: GlitchTip and Umami, each on its own domain with automatic HTTPS.
+{$GLITCHTIP_HOST} {
+	encode zstd gzip
+	reverse_proxy web:8000
+}
+
+{$UMAMI_HOST} {
+	encode zstd gzip
+	header -Server
+	reverse_proxy umami:3000
+}
